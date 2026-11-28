@@ -16,10 +16,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Port of Services/Filtering/FilterListService.cs: owns the active [FilterEngine], loads the cached community lists
- * at startup, downloads/refreshes them in the background (every 12 h, lists older than 72 h) and swaps in a freshly
- * built engine atomically, so request handling never waits on list I/O. Never throws: without lists the browser
- * keeps working with the built-in rules.
+ * Owns the active [FilterEngine]: loads the cached community lists at startup, downloads/refreshes them in the
+ * background (every 12 h, lists older than 72 h) and swaps in a freshly built engine atomically, so request handling
+ * never waits on list I/O. Never throws: without lists the browser keeps working with the built-in rules.
  */
 @Singleton
 class FilterListService @Inject constructor(

@@ -17,7 +17,6 @@ dependencyResolutionManagement {
 rootProject.name = "UscBrowser"
 
 include(":app")
-include(":core:common")
 include(":core:ui")
 include(":core:database")
 include(":feature:adblock")

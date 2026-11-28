@@ -14,9 +14,8 @@ import javax.inject.Singleton
 private val Context.dataStore by preferencesDataStore(name = "uscbrowser_settings")
 
 /**
- * Thin key/value persistence wrapper — the equivalent of UscBrowser desktop's
- * SettingsService (SQLite-backed). Feature modules define their own typed settings model on top
- * of this; this class only knows about raw preference keys.
+ * Thin key/value persistence wrapper over DataStore. Feature modules define their own typed settings model on top of
+ * this; this class only knows about raw preference keys.
  */
 @Singleton
 class SettingsDataStore @Inject constructor(

@@ -23,8 +23,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
     implementation(libs.hilt.android)
     implementation(libs.kotlinx.coroutines.android)
     ksp(libs.hilt.compiler)
+    testImplementation(libs.junit)
 }

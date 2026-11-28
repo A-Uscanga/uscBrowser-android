@@ -14,7 +14,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import kotlin.math.abs
-import com.uscbrowser.app.feature.browser.data.BrowsingDataRepository
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
@@ -26,11 +25,9 @@ import androidx.media.MediaBrowserServiceCompat
 import android.os.Bundle
 import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaDescriptionCompat
-import com.uscbrowser.app.feature.browser.domain.NowPlayingInfo as NPI
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import androidx.media.app.NotificationCompat as MediaNotificationCompat
 import androidx.media.session.MediaButtonReceiver
 import coil.imageLoader
 import coil.request.ImageRequest
@@ -396,62 +393,6 @@ class NowPlayingService : MediaBrowserServiceCompat() {
         }
     }
 
-    private fun buildNotification(info: NowPlayingInfo?, session: MediaSessionCompat): Notification {
-        val actions = mutableListOf<NotificationCompat.Action>()
-        val compactIndices = mutableListOf<Int>()
-
-        if (info?.canSkipPrevious == true) {
-            compactIndices += actions.size
-            actions += NotificationCompat.Action(
-                android.R.drawable.ic_media_previous,
-                "Anterior",
-                MediaButtonReceiver.buildMediaButtonPendingIntent(this, PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS),
-            )
-        }
-        compactIndices += actions.size
-        actions += NotificationCompat.Action(
-            if (info?.isPlaying == true) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play,
-            if (info?.isPlaying == true) "Pausar" else "Reproducir",
-            MediaButtonReceiver.buildMediaButtonPendingIntent(this, PlaybackStateCompat.ACTION_PLAY_PAUSE),
-        )
-        if (info?.canSkipNext == true) {
-            compactIndices += actions.size
-            actions += NotificationCompat.Action(
-                android.R.drawable.ic_media_next,
-                "Siguiente",
-                MediaButtonReceiver.buildMediaButtonPendingIntent(this, PlaybackStateCompat.ACTION_SKIP_TO_NEXT),
-            )
-        }
-
-        // The desktop player's ×: hides the player until something starts playing again.
-        if (info != null) {
-            actions += NotificationCompat.Action(
-                android.R.drawable.ic_menu_close_clear_cancel,
-                "Cerrar",
-                PendingIntent.getService(
-                    this, 1, Intent(this, NowPlayingService::class.java).setAction(ACTION_DISMISS),
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-                ),
-            )
-        }
-
-        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle(info?.title ?: "UscBrowser")
-            .setContentText(info?.artist.orEmpty())
-            .setSmallIcon(android.R.drawable.ic_media_play)
-            .setOngoing(info?.isPlaying == true)
-            .setOnlyAlertOnce(true)
-            .setStyle(
-                MediaNotificationCompat.MediaStyle()
-                    .setMediaSession(session.sessionToken)
-                    .setShowActionsInCompactView(*compactIndices.toIntArray()),
-            )
-        lastArtworkBitmap?.let(builder::setLargeIcon)
-        sessionActivityIntent?.let(builder::setContentIntent)
-        actions.forEach(builder::addAction)
-        return builder.build()
-    }
-
     private fun startForegroundWithNotification(notification: Notification) {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
@@ -477,9 +418,6 @@ class NowPlayingService : MediaBrowserServiceCompat() {
     private fun ensureChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Reproducción en curso", NotificationManager.IMPORTANCE_LOW),
-            )
             // Big-button controls: normal importance so they sit with the regular notifications (not under "Silenciadas"), but without sound or vibration.
             manager.createNotificationChannel(
                 NotificationChannel(BIG_CHANNEL_ID, "Controles de reproducción", NotificationManager.IMPORTANCE_DEFAULT).apply {
@@ -573,7 +511,6 @@ class NowPlayingService : MediaBrowserServiceCompat() {
         private const val ID_NOW = "now"
         private const val ID_URL_PREFIX = "url:"
         private const val CONTENT_STYLE_SUPPORTED = "android.media.browse.CONTENT_STYLE_SUPPORTED"
-        private const val CHANNEL_ID = "now_playing"
         private const val BIG_NOTIFICATION_ID = 4302
         private const val BIG_CHANNEL_ID = "now_playing_controls"
         private const val ACTION_DISMISS = "com.uscbrowser.app.action.DISMISS_NOW_PLAYING"

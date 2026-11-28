@@ -12,10 +12,8 @@ import com.uscbrowser.app.feature.adblock.domain.AdBlockEngine
 import java.io.ByteArrayInputStream
 
 /**
- * Android counterpart of Form1's CoreWebView2.WebResourceRequested wiring: blocks sub-resource
- * requests matched by AdBlockEngine before they ever hit the network. Never blocks the main-frame
- * navigation itself — only WebResourceRequested-equivalent sub-resource loads, exactly like the
- * desktop engine.
+ * Blocks sub-resource requests matched by AdBlockEngine before they ever hit the network. Never blocks the main-frame
+ * navigation itself.
  */
 internal class BrowserWebViewClient(
     private val adBlockEngine: AdBlockEngine,
@@ -38,8 +36,8 @@ internal class BrowserWebViewClient(
     private val onPageDone: (url: String?, title: String?) -> Unit = { _, _ -> },
 ) : WebViewClient() {
 
-    // Counterpart of Form1.ShieldsOnNavigationStarting + ShieldsBlocks: a main-frame request sets the page's
-    // host/exemption (never blocked itself); every other request is judged by the filter engine against that page.
+    // A main-frame request sets the page's host/exemption (never blocked itself); every other request is judged by the
+    // filter engine against that page.
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
         val url = request.url.toString()
         if (request.isForMainFrame) {

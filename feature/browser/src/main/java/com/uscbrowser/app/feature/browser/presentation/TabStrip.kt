@@ -33,9 +33,8 @@ import com.uscbrowser.app.core.ui.theme.LocalUscBrowserExtraColors
 import com.uscbrowser.app.feature.browser.domain.Tab
 
 /**
- * Port of the desktop FlatTabControl look: a darker strip behind the tabs, the active tab merges with the toolbar
- * below it (same surface color, rounded top corners), idle tabs sit flat on the strip with dimmer text, each tab has
- * the site's favicon, and a "+" at the end.
+ * A darker strip behind the tabs: the active tab merges with the toolbar below it (same surface color, rounded top
+ * corners), idle tabs sit flat with dimmer text, each tab has the site's favicon, and there is a "+" at the end.
  */
 @Composable
 fun TabStrip(

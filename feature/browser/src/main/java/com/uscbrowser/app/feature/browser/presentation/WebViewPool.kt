@@ -31,11 +31,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Owns the actual android.webkit.WebView instances, keyed by tab id — the Android counterpart of
- * Form1's WrapExistingWebViewAsPane/BuildPaneHostAsync lazy-pane-creation. Kept out of the domain
- * layer entirely: Tab is a plain data class, this is the only place that touches the Android View
- * type. A WebView is created once per tab and reused across recompositions/tab switches so
- * navigating away and back never reloads the page.
+ * Owns the actual android.webkit.WebView instances, keyed by tab id. Kept out of the domain layer entirely: Tab is a
+ * plain data class, this is the only place that touches the Android View type. A WebView is created once per tab and
+ * reused across recompositions and tab switches, so navigating away and back never reloads the page.
  */
 @Singleton
 class WebViewPool @Inject constructor(
@@ -69,6 +67,7 @@ class WebViewPool @Inject constructor(
     private val webViews = mutableMapOf<String, WebView>()
     private val adBlockEnabledByTab = mutableMapOf<String, Boolean>()
     private val startScriptHandles = mutableMapOf<String, ScriptHandler>()
+    private val privateSession = PrivateSession()
 
     // Computed once — WebView feature support doesn't change at runtime, only across a Play
     // System WebView update, which restarts the process anyway.
@@ -82,6 +81,9 @@ class WebViewPool @Inject constructor(
         adBlockEnabledByTab[tab.id] = tab.adBlockEnabled
 
         val webView = BackgroundAwareWebView(appContext)
+        // A private tab moves to its own profile, which has to happen before anything else uses the view.
+        if (tab.isIncognito) privateSession.open(tab.id, webView)
+        else CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -95,32 +97,20 @@ class WebViewPool @Inject constructor(
             builtInZoomControls = true
             displayZoomControls = false
         }
-        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
-
-        if (tab.isIncognito) {
-            // Best-effort isolation: a real per-tab data directory needs setDataDirectorySuffix
-            // called before any WebView exists in the process, which a lazily-pooled instance
-            // can't do. Until incognito tabs get their own process (matching the desktop's
-            // separate-process approach — see BtnNewIncognito_Click), reject cookies instead.
-            webView.clearCache(true)
-            webView.clearHistory()
-            CookieManager.getInstance().setAcceptCookie(false)
-        }
-
         webView.addJavascriptInterface(captureController.createJsBridge(webView), "UscBrowserVisualizerBridge")
-        // The desktop-style media hook (NowPlayingScript) is polled by the controller; no JS bridge is needed.
+        // The media hook (NowPlayingScript) is polled by the controller; no JS bridge is needed.
         nowPlayingController.registerTab(tab.id, webView)
 
         webView.webViewClient = BrowserWebViewClient(
             adBlockEngine = adBlockEngine,
-            // Tab switch AND per-site Shields (desktop SiteShieldsService) must both allow blocking.
+            // Tab switch AND per-site Shields must both allow blocking.
             isAdBlockEnabled = {
                 (adBlockEnabledByTab[tab.id] ?: true) && browsingData.isShieldsEnabled(hostByTab[tab.id])
             },
             topHost = { hostByTab[tab.id].orEmpty() },
             isPageExempt = { pageExemptByTab[tab.id] == true },
-            // Like Form1.ShieldsOnNavigationStarting: the main-frame request fixes which page the following
-            // sub-requests belong to (host for $third-party/$domain, and any @@...$document exemption).
+            // The main-frame request fixes which page the following sub-requests belong to (host for $third-party/$domain,
+            // and any @@...$document exemption).
             onMainFrameRequest = { url ->
                 val host = BrowsingDataRepository.hostOf(url)
                 hostByTab[tab.id] = host
@@ -194,11 +184,12 @@ class WebViewPool @Inject constructor(
                 onStateChanged { if (newProgress < 100 && newProgress > it.loadProgress && newProgress - it.loadProgress < 5) it else it.copy(loadProgress = newProgress) }
             }
 
-            // window.open()/target=_blank: a throwaway WebView captures the first URL and the
-            // browser opens it as a proper tab (desktop commit "Open window.open popups as real windows").
+            // window.open()/target=_blank: a throwaway WebView captures the first URL and the browser opens it as a
+            // proper tab.
             override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: android.os.Message): Boolean {
                 val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
                 val popup = WebView(view.context)
+                if (tab.isIncognito) privateSession.attach(popup) // a popup must share its opener's profile
                 popup.webViewClient = object : WebViewClient() {
                     private var handled = false
                     private fun handle(url: String?) {
@@ -245,7 +236,7 @@ class WebViewPool @Inject constructor(
         webView.reload()
     }
 
-    /** The per-site OFF list is baked into the script text (Form1.ShieldsGuard), so toggling a site re-registers it. */
+    /** The per-site OFF list is baked into the script text, so toggling a site re-registers it. */
     fun refreshShieldScripts() {
         if (!supportsDocumentStartScript) return
         webViews.forEach { (id, wv) -> registerStartScript(id, wv, adBlockEnabledByTab[id] ?: true) }
@@ -290,11 +281,11 @@ class WebViewPool @Inject constructor(
             stopLoading()
             destroy()
         }
+        privateSession.close(tabId)
     }
 
-    // CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync returns a token you must remove
-    // before re-registering with a new AdBlockEnabled value — ScriptHandler.remove() is the exact
-    // same requirement here, so a toggle always removes the old handle first.
+    // A document-start script registration returns a handle that must be removed before registering again with a new
+    // AdBlockEnabled value, so a toggle always removes the old handle first.
     private fun registerStartScript(tabId: String, webView: WebView, adBlockEnabled: Boolean) {
         startScriptHandles.remove(tabId)?.remove()
         startScriptHandles[tabId] = WebViewCompat.addDocumentStartJavaScript(

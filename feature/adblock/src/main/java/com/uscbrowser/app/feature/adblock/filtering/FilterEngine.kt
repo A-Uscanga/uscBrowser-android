@@ -3,7 +3,7 @@ package com.uscbrowser.app.feature.adblock.filtering
 /**
  * Parses one line of an Adblock Plus / uBlock Origin list into a [NetworkFilter]. Returns null for comments, cosmetic
  * rules and anything this engine does not implement (regex filters, redirect=, removeparam=, csp=, popup, ...): an
- * unsupported rule is skipped, never half-applied. Port of FilterParser.cs.
+ * unsupported rule is skipped, never half-applied.
  */
 object FilterParser {
     private val KNOWN_OPTIONS = hashSetOf(
@@ -131,7 +131,7 @@ data class FilterVerdict(val block: Boolean, val rule: String? = null) {
 /**
  * Immutable, thread-safe matcher built from filter lists. Filters are indexed by the longest alphanumeric token of
  * their pattern (the approach uBlock Origin / Brave's adblock-rust use), so a request is only compared against the
- * few filters that share one of its tokens instead of against every rule. Port of FilterEngine.cs.
+ * few filters that share one of its tokens instead of against every rule.
  */
 class FilterEngine private constructor(
     private val block: Map<String, List<NetworkFilter>>,

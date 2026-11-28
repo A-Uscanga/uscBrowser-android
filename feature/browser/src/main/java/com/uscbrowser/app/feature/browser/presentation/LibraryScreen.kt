@@ -79,7 +79,7 @@ class LibraryViewModel @Inject constructor(
     }
 }
 
-/** Historial + marcadores + borrar datos de navegación (desktop BrowsingDataForm). */
+/** Historial + marcadores + borrar datos de navegación. */
 @Composable
 fun LibraryScreen(
     onBack: () -> Unit,

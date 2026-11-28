@@ -2,7 +2,7 @@ package com.uscbrowser.app.feature.settings.domain
 
 import com.uscbrowser.app.core.ui.theme.ThemeMode
 
-/** Equivalent of the desktop BrowserSettings record persisted by SettingsService. */
+/** The user's persisted preferences. */
 data class BrowserSettings(
     val defaultUserAgent: String? = null,
     val adBlockEnabledByDefault: Boolean = true,

@@ -15,9 +15,8 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 private fun rgb(r: Int, g: Int, b: Int) = Color(r, g, b)
 
 /**
- * A full browser theme — the same palette fields (and the same built-in values) as the desktop AppTheme /
- * AppThemeStore: accent, surface, nav bar, hover, border, text, idle text, tab strip, tab hover, address pill and the
- * two pastel bands behind the start screen. [SISTEMA] follows the Claro/Oscuro mode instead of overriding it.
+ * A full browser theme: accent, surface, nav bar, hover, border, text, idle text, tab strip, tab hover, address pill
+ * and the two pastel bands behind the start screen. [SISTEMA] follows the Claro/Oscuro mode instead of overriding it.
  */
 enum class AppThemePreset(
     val label: String,
@@ -56,7 +55,7 @@ enum class AppThemePreset(
         rgb(225, 246, 244), rgb(130, 176, 178), rgb(6, 13, 22), rgb(20, 38, 54), rgb(18, 34, 50), rgb(60, 220, 170), rgb(110, 120, 240)),
 }
 
-/** Colors beyond Material's scheme that the desktop UI uses (tab strip, address pill, start-screen bands...). */
+/** Colors beyond Material's scheme (tab strip, address pill, start-screen bands...). */
 data class UscBrowserExtraColors(
     val adBlockOn: Color,
     val adBlockOff: Color,

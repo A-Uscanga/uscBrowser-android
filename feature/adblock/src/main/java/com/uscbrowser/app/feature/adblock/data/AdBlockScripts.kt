@@ -1,7 +1,7 @@
 ﻿package com.uscbrowser.app.feature.adblock.data
 
 /**
- * Client-side ad-block payloads — port of Form1._adCosmeticHideScript + Helpers/AdSkipHelper.cs + Form1.ShieldsGuard.
+ * Client-side ad-block payloads: cosmetic hiding, video-ad defusing and the per-site Shields guard.
  * Registered via WebViewCompat.addDocumentStartJavaScript so it runs before page scripts on every navigation.
  *
  * YouTube ads are defused at the data layer (adPlacements/playerAds/adSlots are stripped from the player response

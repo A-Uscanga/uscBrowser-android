@@ -1,11 +1,10 @@
 package com.uscbrowser.app.feature.browser.data
 
 /**
- * Port of Form1.Media.cs MediaHookScript (the desktop floating player). Registered at document start, BEFORE the
- * page's own scripts, so it captures the handlers the site registers with mediaSession.setActionHandler
- * (play/pause/nexttrack/previoustrack/seekto) and falls back to the site's own next/previous buttons and the raw
- * <video>/<audio> element when there are none. Exposes window.__uscMedia.info() / act(action) which
- * NowPlayingController polls and calls — no per-site extraction, same as desktop.
+ * The page side of the player. Registered at document start, BEFORE the page's own scripts, so it captures the handlers
+ * the site registers with mediaSession.setActionHandler (play/pause/nexttrack/previoustrack/seekto) and falls back to
+ * the site's own buttons and the raw <video>/<audio> element when there are none. Exposes window.__uscMedia.info() /
+ * act(action), which NowPlayingController polls and calls.
  */
 object NowPlayingScript {
 

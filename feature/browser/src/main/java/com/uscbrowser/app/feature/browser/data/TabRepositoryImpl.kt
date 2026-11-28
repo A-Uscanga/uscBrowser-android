@@ -9,10 +9,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Runtime-only tab state — tabs aren't restored across process death yet (the desktop app doesn't
- * persist tab sessions either, only the last UserAgent/AdBlock/Visualizer settings via
- * SettingsService). Backed by a single MutableStateFlow rather than Room since a tab list is
- * transient UI state, not data that needs querying/relations.
+ * Runtime tab state, backed by a single MutableStateFlow rather than Room since a tab list is transient UI state, not
+ * data that needs querying or relations. The open addresses are saved by BrowserViewModel and restored on launch.
  */
 @Singleton
 class TabRepositoryImpl @Inject constructor() : TabRepository {

@@ -94,7 +94,7 @@ class BrowserViewModel @Inject constructor(
                     val ids = saved.first.map { tabRepository.createTab(url = it, adBlockEnabled = defaults.adBlockEnabledByDefault).id }
                     ids.getOrNull(saved.second)?.let(tabRepository::setActiveTab)
                 } else if (tabRepository.tabs.value.isEmpty()) {
-                    // Like the desktop's startup shortcuts screen: a new tab opens on the start page.
+                    // A new tab opens on the start page.
                     tabRepository.createTab(url = Tab.ABOUT_BLANK, adBlockEnabled = defaults.adBlockEnabledByDefault)
                 }
             }
@@ -143,8 +143,7 @@ class BrowserViewModel @Inject constructor(
         webViewPool.navigate(tabId, url)
     }
 
-    // MainActivity's counterpart to the desktop's _startupTarget/DefaultBrowserService: routes a
-    // URL that arrived from OUTSIDE the app (a link tapped in another app, "Open with UscBrowser
+    // Routes a URL that arrived from OUTSIDE the app (a link tapped in another app, "Open with UscBrowser
     // Browser", a home-screen shortcut) into the active tab. Needed for both a cold start (no
     // tabs yet — this races with the init block above, which re-checks emptiness for exactly this
     // reason) and singleTask's onNewIntent while already running, where nothing else ever reads
@@ -171,7 +170,7 @@ class BrowserViewModel @Inject constructor(
         webViewPool.setAdBlockEnabled(tabId, next)
     }
 
-    /** Per-site Shields (desktop SiteShieldsService): off for this host only, then reload. */
+    /** Per-site Shields: off for this host only, then reload. */
     fun onToggleSiteShields(tab: Tab) {
         val host = BrowsingDataRepository.hostOf(tab.url)
         if (host.isEmpty()) return
@@ -217,7 +216,7 @@ class BrowserViewModel @Inject constructor(
         viewModelScope.launch { browsingData.removeSidebarApp(id) }
     }
 
-    // ---- Autocomplete (desktop Form1.Autocomplete): local matches instantly, Google after a debounce ----
+    // ---- Autocomplete: local matches instantly, Google after a debounce ----
     fun onAddressTextChanged(q: String) {
         suggestJob?.cancel()
         if (q.isBlank() || q.startsWith("http")) { _suggestions.value = emptyList(); return }

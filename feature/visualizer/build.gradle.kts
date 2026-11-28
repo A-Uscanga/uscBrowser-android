@@ -28,7 +28,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
     implementation(project(":feature:settings"))
 
     implementation(libs.androidx.core.ktx)

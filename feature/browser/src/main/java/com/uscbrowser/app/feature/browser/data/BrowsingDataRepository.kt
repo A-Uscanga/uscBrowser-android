@@ -18,9 +18,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Android counterpart of BrowsingDataService + ShortcutsService + SidebarService + SiteShieldsService
- * from the desktop app (which all share one SQLite file). Plain SQLiteOpenHelper — no Room/KSP
- * needed for a handful of tiny tables.
+ * History, bookmarks, start-page shortcuts, sidebar apps and per-site Shields, in one SQLite file. Plain
+ * SQLiteOpenHelper: no Room/KSP needed for a handful of tiny tables.
  */
 @Singleton
 class BrowsingDataRepository @Inject constructor(

@@ -1,10 +1,8 @@
 package com.uscbrowser.app.feature.browser.domain
 
 /**
- * Plain, framework-free tab entity — mirrors the desktop TabState/PaneState split, minus split
- * panes (dropped for the phone form factor; can come back for tablet/foldable layouts later since
- * nothing here assumes exactly one WebView per tab). The actual android.webkit.WebView instance
- * is owned by the presentation layer (see WebViewPool) — domain never touches Android view types.
+ * Plain, framework-free tab entity. The actual android.webkit.WebView instance is owned by the presentation layer
+ * (see WebViewPool): domain never touches Android view types.
  */
 data class Tab(
     val id: String,
@@ -17,7 +15,7 @@ data class Tab(
     val isIncognito: Boolean = false,
     val adBlockEnabled: Boolean = true,
     val userAgentOverride: String? = null,
-    /** Set when the last load failed certificate validation (desktop SecurityPopup's "not secure" state). */
+    /** Set when the last load failed certificate validation (shown as "not secure"). */
     val sslError: Boolean = false,
     /** Requests blocked on the current page so far (shown in the shields popup). */
     val blockedCount: Int = 0,

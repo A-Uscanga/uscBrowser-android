@@ -2,8 +2,7 @@ package com.uscbrowser.app.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Ported from Form1's PaneAccent/PaneNavBarBg/... light+dark palette (UscBrowser desktop),
-// kept as the same accent so the Android app reads as the same product.
+// Default light and dark palette of the app.
 val LightAccent = Color(0xFF1A73E8)
 val LightSurface = Color(0xFFFFFFFF)
 val LightSurfaceVariant = Color(0xFFF8F9FA)

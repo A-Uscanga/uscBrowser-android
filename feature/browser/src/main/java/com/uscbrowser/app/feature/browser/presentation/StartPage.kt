@@ -81,7 +81,7 @@ import com.uscbrowser.app.feature.browser.domain.ShortcutEntry
 import com.uscbrowser.app.feature.browser.domain.SidebarApp
 import com.uscbrowser.app.feature.browser.domain.Tab
 
-/** Favicon from the site's own host (desktop Form1.Favicons fetches the same icon per shortcut). */
+/** Favicon from the site's own host. */
 @Composable
 fun SiteIcon(url: String, name: String, size: Int = 48, modifier: Modifier = Modifier, plain: Boolean = false) {
     val host = BrowsingDataRepository.hostOf(url).removePrefix("web.").removePrefix("m.").removePrefix("music.").let { if (url.contains("music.youtube")) "music.youtube.com" else it }
@@ -101,9 +101,9 @@ fun SiteIcon(url: String, name: String, size: Int = 48, modifier: Modifier = Mod
 }
 
 /**
- * Port of the desktop ShortcutsForm "speed dial": a soft diagonal gradient built from the theme's two pastel bands,
- * greeting + big clock + date, the pill search box (mic included) and a grid of rounded, shadowed tiles with the
- * site's icon, plus "Añadir sitio". Tiles can be removed with a long press.
+ * Speed-dial start screen: a soft diagonal gradient built from the theme's two pastel bands, greeting + big clock +
+ * date, the pill search box (mic included) and a grid of rounded, shadowed tiles with the site's icon, plus
+ * "Añadir sitio". Tiles can be removed with a long press.
  */
 @Composable
 fun StartPage(
@@ -205,8 +205,8 @@ fun StartPage(
 }
 
 /**
- * Greeting, big clock and date, ticking once a second like the desktop screen. Its own composable so a tick only
- * recomposes the clock, and it stops ticking while the screen is not visible (battery).
+ * Greeting, big clock and date, ticking once a second. Its own composable so a tick only recomposes the clock, and it
+ * stops ticking while the screen is not visible (battery).
  */
 @Composable
 private fun StartClock() {
@@ -243,7 +243,7 @@ private fun StartClock() {
     }
 }
 
-/** One rounded, shadowed speed-dial card (desktop SdTile) with its label underneath. */
+/** One rounded, shadowed speed-dial card with its label underneath. */
 @Composable
 private fun Tile(label: String, onClick: () -> Unit, onLongClick: () -> Unit, icon: @Composable () -> Unit) {
     val colors = LocalUscBrowserExtraColors.current
@@ -283,7 +283,7 @@ private fun AddShortcutDialog(onDismiss: () -> Unit, onAdd: (String, String) -> 
     )
 }
 
-/** Pinned sites (desktop Form1.Sidebar: WhatsApp, Telegram, Messenger…) as a bottom sheet. */
+/** Pinned sites (messaging apps and the like) as a bottom sheet. */
 @Composable
 fun SidebarSheet(
     apps: List<SidebarApp>,
@@ -307,7 +307,7 @@ fun SidebarSheet(
     }
 }
 
-/** Connection/shields summary (desktop SecurityPopup). */
+/** Connection/shields summary. */
 @Composable
 fun SecurityDialog(tab: Tab, siteShieldsEnabled: Boolean, onDismiss: () -> Unit) {
     val host = BrowsingDataRepository.hostOf(tab.url)

@@ -1,6 +1,6 @@
 package com.uscbrowser.app.feature.visualizer.domain
 
-/** One rendered spectrum tick — bars/peaks are normalized 0f..1f, same as the desktop panel. */
+/** One rendered spectrum tick: bars and peaks are normalized 0f..1f. */
 data class VisualizerFrame(
     val bars: FloatArray,
     val peaks: FloatArray,

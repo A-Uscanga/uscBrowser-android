@@ -48,9 +48,8 @@ import com.uscbrowser.app.feature.visualizer.presentation.VisualizerOverlay
 import com.uscbrowser.app.feature.visualizer.presentation.VisualizerViewModel
 
 /**
- * Desktop-style window: tab strip on top, the toolbar (back/forward/reload, pill omnibox, shields, ☰ menu) directly
- * under it, then the page — or the speed-dial start screen for a blank tab. No bottom toolbar and no full-screen
- * mode: everything lives in the top chrome, exactly like the desktop's panelTop.
+ * Main screen: tab strip on top, the toolbar directly under it, then the page — or the speed-dial start screen for a
+ * blank tab. Everything lives in the top bar, which hides on scroll or on demand.
  */
 @Composable
 fun BrowserScreen(

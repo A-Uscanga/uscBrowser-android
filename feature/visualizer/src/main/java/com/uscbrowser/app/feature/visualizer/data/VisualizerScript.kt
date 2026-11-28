@@ -42,7 +42,7 @@ object VisualizerScript {
               // Float (dB) data, not getByteFrequencyData: the byte version quantizes against
               // analyser.minDecibels/maxDecibels (default ceiling -30dBFS), so most active music
               // content already clips to 255 there — every bar reads "loud" and BarShaper's
-              // auto-gain/pow shaping (tuned like the desktop panel's raw linear FFT magnitudes)
+              // auto-gain/pow shaping (tuned for raw linear FFT magnitudes)
               // gets fed an already-flattened signal with no dynamic range left to shape.
               freqData = new Float32Array(analyser.frequencyBinCount);
               // Media routed through this context is silent while it is suspended (a call, an interruption). The
@@ -106,9 +106,8 @@ object VisualizerScript {
                 var hi = Math.min(bins, Math.max(lo + 1, Math.floor(Math.pow(bins, (b + 1) / BAR_COUNT))));
                 var maxDb = -Infinity;
                 for (var k = lo; k < hi; k++) { if (freqData[k] > maxDb) maxDb = freqData[k]; }
-                // dBFS -> linear amplitude (0dBFS = 1.0), same scale family as the desktop panel's
-                // raw FFT magnitudes — gives BarShaper real dynamic range to shape instead of an
-                // already-quantized-to-255 value.
+                // dBFS -> linear amplitude (0dBFS = 1.0): raw linear magnitudes give BarShaper real dynamic range to
+                // shape instead of an already-quantized-to-255 value.
                 var amp = maxDb > -100 ? Math.pow(10, maxDb / 20) : 0;
                 bars[b] = amp;
                 sum += amp;

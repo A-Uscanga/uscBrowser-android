@@ -6,10 +6,8 @@ import kotlin.math.min
 import kotlin.math.pow
 
 /**
- * Same auto-gain + attack/release + peak-hold shaping as the desktop AudioVisualizerPanel, just
- * fed bars the browser's own AnalyserNode already log-banded in JS (see VisualizerScript) instead
- * of raw FFT magnitudes — WebAudioCaptureController no longer does its own FFT, the AnalyserNode
- * running inside the page replaces that.
+ * Auto-gain + attack/release + peak-hold shaping of the spectrum bars, fed with the bars the page's own AnalyserNode
+ * already log-banded in JavaScript (see VisualizerScript).
  */
 class BarShaper(private val barCount: Int = BAR_COUNT) {
     private val barValues = FloatArray(barCount)

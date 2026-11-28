@@ -8,6 +8,8 @@
 
 [![Descargar APK](https://img.shields.io/badge/Descargar-APK-3d7bff?style=for-the-badge&logo=android&logoColor=white)](https://github.com/A-Uscanga/uscBrowser-android/releases/latest)
 
+[![Android](https://github.com/A-Uscanga/uscBrowser-android/actions/workflows/android.yml/badge.svg)](https://github.com/A-Uscanga/uscBrowser-android/actions/workflows/android.yml)
+
 Android 8.0 o superior · Kotlin + Jetpack Compose · Licencia MIT
 
 </div>
@@ -63,6 +65,7 @@ Son mediciones de uso de CPU, no de miliamperios-hora; las cifras cambian según
 </p>
 
 - Pestañas, ventanas emergentes como pestañas y sesión restaurada al volver a abrir.
+- Pestañas privadas con cookies y datos aparte, que se borran al cerrarlas.
 - Inicio con reloj, accesos directos propios y búsqueda por texto o por voz.
 - Sugerencias al escribir, historial y marcadores.
 - Barra lateral con sitios fijados.
@@ -83,7 +86,7 @@ Requiere JDK 17 y Android SDK 35.
 
 ```bash
 ./gradlew :app:assembleDebug                      # APK de depuración
-./gradlew :feature:browser:testDebugUnitTest      # pruebas
+./gradlew testDebugUnitTest                       # pruebas
 ./gradlew :app:assembleRelease                    # APK optimizado
 ```
 
@@ -100,7 +103,7 @@ keyPassword=...
 
 ```
 app/                  actividad principal y navegación
-core/                 utilidades, tema y preferencias
+core/                 tema y preferencias
 feature/browser/      pestañas, WebView, reproductor, ahorro de batería
 feature/adblock/      motor de filtros y listas
 feature/visualizer/   visualizador de audio

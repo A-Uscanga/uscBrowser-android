@@ -25,8 +25,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Port of the desktop floating player logic (Form1.Media.cs PollMediaAsync / RunMediaActionAsync / SeekMediaAsync):
- * every second or two each live WebView is asked for window.__uscMedia.info() (see NowPlayingScript), and ONE source is
+ * Finds what is playing and controls it. Every second or two each live WebView is asked for window.__uscMedia.info()
+ * (see NowPlayingScript), and ONE source is
  * picked — the one that is playing (keeping the current source if it still is), else the current source while it
  * still has media, else the first with media. Controls (toggle / next / prev / seek) are sent to that source via
  * window.__uscMedia.act(). A manual dismiss is respected until something starts playing again or the source changes.
@@ -53,9 +53,9 @@ class NowPlayingController @Inject constructor(
     private val _current = MutableStateFlow<NowPlayingInfo?>(null)
     val current: StateFlow<NowPlayingInfo?> = _current
 
-    private var enabled = true            // desktop _mediaFloatEnabled (settings.nowPlayingBarEnabled)
-    private var dismissed = false         // desktop _mediaDismissed
-    private var lastPlaying = false       // desktop _mediaLastPlaying
+    private var enabled = true            // settings.nowPlayingBarEnabled
+    private var dismissed = false         // closed with the × by the user
+    private var lastPlaying = false       // was the source playing at the last probe
     private var sourceTabId: String? = null
     private var pollStartedAt = 0L        // 0 = no probe in flight
     private var pollGeneration = 0
@@ -303,7 +303,7 @@ class NowPlayingController @Inject constructor(
         backgroundPlaybackController.onPlaybackChanged(info != null)
     }
 
-    // ---- Controls (desktop MediaFloatForm events) ------------------------------------------------
+    // ---- Controls (in-app bar, notification, car) -----------------------------------------------
     fun togglePlayPause() = act("toggle")
     // Explicit play/pause (decided inside the page from its real state) rather than a toggle gated on the cached
     // state, which can be up to a second stale — that made car/Bluetooth Play/Pause presses do nothing or the opposite.
@@ -336,7 +336,7 @@ class NowPlayingController @Inject constructor(
     fun next() = act("next")
     fun previous() = act("prev")
 
-    /** Seek to a fraction (0..1) of the track — the desktop progress bar. */
+    /** Seek to a fraction (0..1) of the track (the in-app progress bar). */
     fun seekToFraction(fraction: Double) {
         val dur = _current.value?.durationMs ?: return
         if (dur <= 0) return

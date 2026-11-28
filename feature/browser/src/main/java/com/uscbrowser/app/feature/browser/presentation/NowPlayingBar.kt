@@ -45,7 +45,7 @@ import coil.compose.AsyncImage
 import com.uscbrowser.app.core.ui.theme.LocalUscBrowserExtraColors
 
 /**
- * Floating player (desktop MediaFloatForm) sized for a phone and for use at a glance: cover, title and artist on top,
+ * Floating player sized for a phone and for use at a glance: cover, title and artist on top,
  * a seek bar with times, and a row of BIG controls — previous, a large filled play/pause, next. Tapping the cover or
  * title jumps to the tab that is playing; the × hides it until something plays again.
  */

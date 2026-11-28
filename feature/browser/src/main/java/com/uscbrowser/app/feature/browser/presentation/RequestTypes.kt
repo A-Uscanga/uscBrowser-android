@@ -4,9 +4,9 @@ import android.webkit.WebResourceRequest
 import com.uscbrowser.app.feature.adblock.filtering.RequestType
 
 /**
- * Android's WebResourceRequest has no resource-type field (WebView2 gives CoreWebView2WebResourceContext), so the
- * ABP/uBO type is inferred like a content blocker would: iframe-ness from the Accept header, then the URL extension,
- * then the Accept header, falling back to OTHER (which every untyped filter still applies to).
+ * Android's WebResourceRequest has no resource-type field, so the ABP/uBO type is inferred like a content blocker
+ * would: iframe-ness from the Accept header, then the URL extension, then the Accept header, falling back to OTHER
+ * (which every untyped filter still applies to).
  */
 internal object RequestTypes {
     private val SCRIPT_EXT = setOf("js", "mjs")

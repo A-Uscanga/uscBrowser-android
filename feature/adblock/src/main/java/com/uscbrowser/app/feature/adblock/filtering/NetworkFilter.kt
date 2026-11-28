@@ -1,6 +1,6 @@
 package com.uscbrowser.app.feature.adblock.filtering
 
-/** Resource types of the Adblock Plus / uBlock Origin filter syntax ($script, $image, ...). Port of RequestType.cs. */
+/** Resource types of the Adblock Plus / uBlock Origin filter syntax ($script, $image, ...). */
 object RequestType {
     const val NONE = 0
     const val DOCUMENT = 1          // main frame navigation
@@ -21,7 +21,7 @@ object RequestType {
     const val ALL = DEFAULT or DOCUMENT
 }
 
-/** Port of DomainUtil.cs. */
+/** Host helpers for the third-party and domain= filter options. */
 object DomainUtil {
     // Second-level suffixes under which sites register (co.uk, com.mx, ...). A compact stand-in for the full
     // Public Suffix List: it only has to decide "same site or not" for the third-party option.
@@ -59,7 +59,7 @@ object DomainUtil {
     }
 }
 
-/** A request as seen by the matcher. Built once per request. Port of FilterRequest. */
+/** A request as seen by the matcher. Built once per request. */
 class FilterRequest(url: String, topHost: String?, val type: Int) {
     val url: String = url.lowercase()   // lower-cased full URL
     val topHost: String = topHost ?: ""  // lower-cased host of the page the request belongs to ("" if unknown)

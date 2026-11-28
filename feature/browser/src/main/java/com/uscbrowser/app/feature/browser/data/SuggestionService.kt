@@ -10,7 +10,7 @@ import java.net.URLEncoder
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Counterpart of SuggestionService.cs: instant local matches (bookmarks, history) + Google suggestions. Never throws. */
+/** Address-bar suggestions: instant local matches (bookmarks, history) plus Google suggestions. Never throws. */
 @Singleton
 class SuggestionService @Inject constructor(private val data: BrowsingDataRepository) {
 

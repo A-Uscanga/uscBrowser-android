@@ -28,7 +28,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
     implementation(project(":core:ui"))
     implementation(project(":feature:adblock"))
     implementation(project(":feature:settings"))

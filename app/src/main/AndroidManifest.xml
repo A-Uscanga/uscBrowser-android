@@ -23,8 +23,7 @@
             </intent-filter>
 
             <!-- Lets the OS offer UscBrowser as a default-browser candidate (RoleManager on
-                 Android 10+, the classic resolver on older versions) — the equivalent of the
-                 desktop's SetAsDefaultBrowser. -->
+                 Android 10+, the classic resolver on older versions). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

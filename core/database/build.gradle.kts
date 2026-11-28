@@ -23,7 +23,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
     // api, not implementation: SettingsDataStore's public functions expose
     // androidx.datastore.preferences.core.Preferences.Key in their signatures, so consumers
     // (feature:settings) need this type on their own compile classpath too.

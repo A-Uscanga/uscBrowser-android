@@ -1,9 +1,9 @@
 package com.uscbrowser.app.feature.adblock.filtering
 
 /**
- * The curated rules of the desktop BlockingService.LoadDefaultFilters, expressed as filter-list lines
- * (BlockingService.ToFilterLines) so the engine always has a baseline before the community lists are downloaded:
- * `||domain^` blocks, plain path fragments, and `@@||domain^` exceptions for hosts that serve the content itself.
+ * Curated baseline rules in filter-list syntax, so the engine always has something to work with before the community
+ * lists are downloaded: `||domain^` blocks, plain path fragments, and `@@||domain^` exceptions for hosts that serve
+ * the content itself.
  */
 object BuiltInFilters {
     private val GOOGLE_ADS = listOf(

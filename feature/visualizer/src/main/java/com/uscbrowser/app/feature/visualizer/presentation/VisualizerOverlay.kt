@@ -119,8 +119,7 @@ fun VisualizerOverlay(
 }
 
 /**
- * Same visual language as the desktop AudioVisualizerPanel: a hue sweep across the bar row that
- * drifts over time (PartyHue/_colorPhase), a low->mid->high vertical gradient per bar, a bright
+ * A hue sweep across the bar row that drifts over time, a low->mid->high vertical gradient per bar, a bright
  * peak-hold cap, and a fading reflection below the baseline. barFallSpeed already makes bars fall
  * with acceleration (BarShaper) — the peak cap here is what makes that "gravity" visible instead
  * of implicit in the numbers.

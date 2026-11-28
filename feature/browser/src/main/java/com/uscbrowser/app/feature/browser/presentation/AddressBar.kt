@@ -81,7 +81,7 @@ internal fun inlineCompletion(url: String, typed: String): String? {
     return null
 }
 
-/** System speech recognizer → text (desktop ShortcutsForm.Voice used Whisper; Android has this built in). */
+/** System speech recognizer → text. */
 @Composable
 internal fun rememberVoiceSearch(onResult: (String) -> Unit): () -> Unit {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
@@ -115,8 +115,8 @@ private fun ToolButton(icon: ImageVector, description: String, enabled: Boolean 
 }
 
 /**
- * The desktop panelTop: back / forward / reload, the "pill" omnibox (lock, bookmark star, mic), the Shields button,
- * the visualizer toggle and the ☰ menu with everything secondary. A thin accent line shows load progress.
+ * Toolbar: back / forward / reload, the "pill" omnibox (lock, bookmark star, mic), the Shields button, the visualizer
+ * toggle and the ☰ menu with everything secondary. A thin accent line shows load progress.
  */
 @Composable
 fun BrowserToolbar(
@@ -159,8 +159,8 @@ fun BrowserToolbar(
     }
     val startVoice = rememberVoiceSearch { onSubmit(it) }
 
-    // Inline autocomplete (like Chrome / the desktop bar): once the local suggestions for what was just typed are in,
-    // fill in the rest of the first bookmark/history match and leave that remainder selected (Backspace drops it).
+    // Inline autocomplete: once the local suggestions for what was just typed are in, fill in the rest of the first
+    // bookmark/history match and leave that remainder selected (Backspace drops it).
     LaunchedEffect(suggestions) {
         val v = field
         if (!focused || !userTyped || !v.selection.collapsed || v.selection.end != v.text.length) return@LaunchedEffect
