@@ -8,7 +8,6 @@
 
 [![Descargar APK](https://img.shields.io/badge/Descargar-APK-3d7bff?style=for-the-badge&logo=android&logoColor=white)](https://github.com/A-Uscanga/uscBrowser-android/releases/latest)
 
-[![Android](https://github.com/A-Uscanga/uscBrowser-android/actions/workflows/android.yml/badge.svg)](https://github.com/A-Uscanga/uscBrowser-android/actions/workflows/android.yml)
 
 Android 8.0 o superior · Kotlin + Jetpack Compose · Licencia MIT
 
