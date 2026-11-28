@@ -1,0 +1,19 @@
+# Machine-specific
+local.properties
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+.cxx/
+.claude/
+
+# Build outputs
+build/
+*.apk
+*.aab
+
+# Release signing: never commit keys or passwords
+keystore.properties
+*.jks
+*.keystore

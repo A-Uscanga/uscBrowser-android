@@ -1,0 +1,5 @@
+<resources>
+    <!-- Only used for the window background before Compose takes over — all real theming
+         (colors, dark mode) is driven by UscBrowserTheme in core:ui. -->
+    <style name="Theme.UscBrowser" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
