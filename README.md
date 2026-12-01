@@ -4,10 +4,11 @@
 
 # UscBrowser para Android
 
+[English](README.en.md) · **Español**
+
 **Un navegador que bloquea anuncios, sigue sonando con la pantalla apagada y se maneja desde el auto.**
 
 [![Descargar APK](https://img.shields.io/badge/Descargar-APK-3d7bff?style=for-the-badge&logo=android&logoColor=white)](https://github.com/A-Uscanga/uscBrowser-android/releases/latest)
-
 
 Android 8.0 o superior · Kotlin + Jetpack Compose · Licencia MIT
 
@@ -76,6 +77,7 @@ Son mediciones de uso de CPU, no de miliamperios-hora; las cifras cambian según
 1. Descarga el APK de la [última versión](https://github.com/A-Uscanga/uscBrowser-android/releases/latest).
 2. Ábrelo en tu teléfono y permite instalar desde esa fuente cuando Android lo pida.
 3. Para que el sistema no la cierre mientras reproduce: *Ajustes → Apps → UscBrowser → Batería → Sin restricciones*.
+4. **Android Auto:** las apps instaladas fuera de Google Play solo aparecen si activas *Fuentes desconocidas* en los ajustes de desarrollador de Android Auto.
 
 Cada versión publica la huella SHA-256 del APK para que puedas comprobar la descarga.
 
