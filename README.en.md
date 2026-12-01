@@ -9,6 +9,7 @@
 **A browser that blocks ads, keeps playing with the screen off and can be controlled from your car.**
 
 [![Download APK](https://img.shields.io/badge/Download-APK-3d7bff?style=for-the-badge&logo=android&logoColor=white)](https://github.com/A-Uscanga/uscBrowser-android/releases/latest)
+[![APK downloads](https://img.shields.io/github/downloads/A-Uscanga/uscBrowser-android/total?style=for-the-badge&label=Downloads&color=2ea44f)](https://github.com/A-Uscanga/uscBrowser-android/releases)
 
 Android 8.0 or later · Kotlin + Jetpack Compose · MIT License
 

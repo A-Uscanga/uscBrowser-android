@@ -9,6 +9,7 @@
 **Un navegador que bloquea anuncios, sigue sonando con la pantalla apagada y se maneja desde el auto.**
 
 [![Descargar APK](https://img.shields.io/badge/Descargar-APK-3d7bff?style=for-the-badge&logo=android&logoColor=white)](https://github.com/A-Uscanga/uscBrowser-android/releases/latest)
+[![Descargas del APK](https://img.shields.io/github/downloads/A-Uscanga/uscBrowser-android/total?style=for-the-badge&label=Descargas&color=2ea44f)](https://github.com/A-Uscanga/uscBrowser-android/releases)
 
 Android 8.0 o superior · Kotlin + Jetpack Compose · Licencia MIT
 
